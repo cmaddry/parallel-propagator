@@ -1,2 +1,3 @@
 *.txt
 plotly_test/
+.env
