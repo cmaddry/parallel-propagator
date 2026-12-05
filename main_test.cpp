@@ -3,7 +3,7 @@
 #include <vector>
 #include <string>
 #include <math.h>
-
+#include <iomanip>
 #include "integrator/integrator.h"
 
 using namespace std;
@@ -16,43 +16,20 @@ int main(){
     ifstream esiFile("files/rv_eci.txt");
     vector<string> initial_vec = {};
     string esi_data;
-
     while(getline(esiFile, esi_data, ',')){
         initial_vec.push_back(esi_data);
     }
 
-    cout << "first one" << stod(initial_vec[0])*1000 << endl;
-
-
-
-
-
-
     State state;
-    // Initial conditions for r and v
-    // state.r[0] = 7e6; //in meters
-    // state.r[1] = 0;
-    // state.r[2] = 0.0;
-    // state.v[0] = 0.0;
-    // state.v[1] = 7546.05; // in m/s
-    // state.v[2] = 0.0;
-
-    // // Initial conditions for r and v
-    // state.r[0] = 7e6; //in meters
-    // state.r[1] = 0;
-    // state.r[2] = 0.0;
-    // state.v[0] = 0.0;
-    // state.v[1] = 6500.0; // in m/s
-    // state.v[2] = 3300.0;
-
     // Set the inital conditions based on the files
     // Have to convert the positon and velocity from km and km/s to m and m/s
-    state.r[0] = stod(initial_vec[0])*1000;
-    state.r[1] = stod(initial_vec[1])*1000;
-    state.r[2] = stod(initial_vec[2])*1000;
-    state.v[0] = stod(initial_vec[3])*1000;
-    state.v[1] = stod(initial_vec[4])*1000;
-    state.v[2] = stod(initial_vec[5])*1000;
+    double current_time = stod(initial_vec[0]);
+    state.r[0] = stod(initial_vec[1])*1000;
+    state.r[1] = stod(initial_vec[2])*1000;
+    state.r[2] = stod(initial_vec[3])*1000;
+    state.v[0] = stod(initial_vec[4])*1000;
+    state.v[1] = stod(initial_vec[5])*1000;
+    state.v[2] = stod(initial_vec[6])*1000;
 
     // Number of iterations and step size
     int total_its = 345600;
@@ -60,23 +37,31 @@ int main(){
 
     // Start stepping with the numerical integrator
     for(int i = 0; i < total_its; i++){
+        // Print out the iteration and current time stamp
         cout << "Iteration #: " << i + 1 << endl;
+        cout << "Current time: " << setprecision(15) << current_time << " (jd)" << endl;
+        
+        // Call the integrator function
         integrator_func(state, step_size);
-
-        double distance = sqrt(state.r[0]*state.r[0] + state.r[1]*state.r[1] + state.r[2]*state.r[2]);
-
+        
+        // Write the data to the output file using the following format:
+        // {time (jd), x (m), y(m), z(m)}
         if(saveFile.is_open()){
-            saveFile << state.r[0] << "," << state.r[1] << "," << state.r[2] << "\n";
+            saveFile << setprecision(15) << current_time << "," << state.r[0] << "," << state.r[1] << "," << state.r[2] << "\n";
         }
         else{
             cout << "Can't open file" << endl;
         }
-
+        // Compute the current distance
+        double distance = sqrt(state.r[0]*state.r[0] + state.r[1]*state.r[1] + state.r[2]*state.r[2]);
+        
+        // Print out the current state
         cout << "Distance from the center of the Earth (ECI frame): " << distance << endl;
         cout << "\tECI Position " << "[" << state.r[0] << ", " << state.r[1] << ", " << state.r[2] << "]" << endl;
         cout << "\tECI Velocity " << "[" << state.v[0] << ", " << state.v[1] << ", " << state.v[2] << "]" << endl;
 
+        // Calculate new time 
+        current_time = current_time + step_size/86400.0;
     }
-
     return 0;
 }

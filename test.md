@@ -30,3 +30,7 @@ The following output is generated in the test_output file:
     Sum = 450000000
     Time = 0.103597 seconds
     Threads used = 8
+3. RUN WITHOUT opemmp (currently don't have it implemented)
+```bash
+g++ -O3 main_test.cpp integrator/integrator.cpp physics/gravity.cpp helpers/helpers.cpp physics/perturbations.cpp -o output/main_output
+```

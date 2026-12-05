@@ -1,3 +1,6 @@
 *.txt
 plotly_test/
 .env
+test.md
+main_output
+output/
