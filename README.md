@@ -71,3 +71,38 @@ The derivation can be found here:
 
 
 ## Code implementation
+### Setup steps
+#### Setting up OpenMP
+Setup OpenMP following [this](https://www.geeksforgeeks.org/installation-guide/openmp-introduction-with-installation-guide/) guide.
+
+1. Send the following command
+```bash
+echo |cpp -fopenmp -dM |grep -i open
+```
+
+2. Then
+```bash
+export OMP_NUM_THREADS=8
+```
+#### Setting up .env file for SpaceTrack API calls
+Create a .env file in the top level `parallel-propagator/` folder and add the following lines containing you SpaceTrack username and password that you can create [here](https://www.space-track.org/auth/createAccount).
+
+```bash
+SpaceTrack_USRNAME=user.name@email.com
+SpaceTrack_PASSWORD=password
+```
+
+This should allow the `python/tle_converter.py` script to connect to SpaceTrack.
+
+### Running the code
+#### Compiling
+To compile C++ code, you can run the main `parallel-propagator/` folder:
+```bash
+g++ -fopenmp -O3 main_test.cpp integrator/integrator.cpp physics/gravity.cpp helpers/helpers.cpp physics/perturbations.cpp -o output/main_output
+```
+#### Run sequence
+1. Download a TLE from SpaceTrack using the `python/tle_converter.py` script
+    1. This will download a fresh TLE for whatever satellites you specify, them comvert the TLE to position/velocity and save off the result to the `files/rv_eci.txt` file where it will be used by the parallel propagator. 
+2. Run the code you compiled earlier by running `./output/main_output` from the `parallel-propagator/` folder.
+3. View the results by running the `python/visualizer.py` script
+    1. This script will create 4 plots with each propagated satellite.

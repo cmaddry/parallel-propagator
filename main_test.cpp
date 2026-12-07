@@ -39,7 +39,7 @@ int main(){
             num_satellites++;
         }
     }
-    cout << num_satellites << endl;
+    cout << "Number of satellites to propogate: " << num_satellites << endl;
 
     // Number of iterations and step size
     int total_its = 345600;
@@ -71,8 +71,8 @@ int main(){
 
         for(int j = 0; j < total_its; j++){
             // Print out the iteration and current time stamp
-            cout << "Iteration #: " << j + 1 << endl;
-            cout << "Current time: " << setprecision(15) << current_time << " (jd)" << endl;
+            // cout << "Iteration #: " << j + 1 << endl;
+            // cout << "Current time: " << setprecision(15) << current_time << " (jd)" << endl;
             
             // Call the integrator function
             integrator_func(state, step_size);
@@ -89,9 +89,9 @@ int main(){
             double distance = sqrt(state.r[0]*state.r[0] + state.r[1]*state.r[1] + state.r[2]*state.r[2]);
             
             // Print out the current state
-            cout << "Distance from the center of the Earth (ECI frame): " << distance << endl;
-            cout << "\tECI Position " << "[" << state.r[0] << ", " << state.r[1] << ", " << state.r[2] << "]" << endl;
-            cout << "\tECI Velocity " << "[" << state.v[0] << ", " << state.v[1] << ", " << state.v[2] << "]" << endl;
+            // cout << "Distance from the center of the Earth (ECI frame): " << distance << endl;
+            // cout << "\tECI Position " << "[" << state.r[0] << ", " << state.r[1] << ", " << state.r[2] << "]" << endl;
+            // cout << "\tECI Velocity " << "[" << state.v[0] << ", " << state.v[1] << ", " << state.v[2] << "]" << endl;
 
             // Calculate new time 
             current_time = current_time + step_size/86400.0;

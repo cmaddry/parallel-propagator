@@ -42,7 +42,7 @@ void total_acceleration(double* r0_vec, double* out_vec){
     double magJ2 = sqrt(tmp_vec[0]*tmp_vec[0] + tmp_vec[1]*tmp_vec[1] + tmp_vec[2]*tmp_vec[2]);
     double mag2b = sqrt(out_vec[0]*out_vec[0] + out_vec[1]*out_vec[1] + out_vec[2]*out_vec[2]);
 
-    cout << "2-body: " << mag2b << "  J2: " << magJ2 << endl;
+    // cout << "2-body: " << mag2b << "  J2: " << magJ2 << endl;
 
 
     for(int i = 0; i < 3; i++){
